@@ -1,0 +1,103 @@
+a="hello"
+print(a)
+b=23
+c=34.12
+nationality_indian=True
+
+print(type(a))
+print(type(b))
+print(type(c))
+print(type(nationality_indian))
+
+
+
+a=10
+b=22
+c=11
+print(a+b+c)
+
+
+first_name=input("Enter your first name: ")
+last_name = input("Enter your last name: ")
+print(f"{first_name} {last_name}")
+
+x=5
+result=x+5
+print(result)
+
+
+
+=num=23
+type(num)
+num2 = str(num)
+print(type(num2))
+
+s="python"
+print(s[3])
+
+
+s="python"
+print(s[0])
+print(s[-1])
+print(s[1:4])
+print(s[:3])
+
+word = "madam"
+reversed_word = word[::-1]
+
+if word == reversed_word:
+    print(f"'{word}' is a palindrome!")
+else:
+    print(f"'{word}' is not a palindrome.")
+
+
+word = "girl"
+reversed_word = word[::-1]
+print(reversed_word)  # Output: nohtyP
+
+
+friends = ["Aarav", "Diya", "Rohan", "Ananya", "Vikram"]
+
+print(friends)
+
+
+friends = []
+
+for i in range(5):
+    name = input(f"Enter friend {i + 1}'s name: ")
+    friends.append(name)
+
+print("Your friends:", friends)
+
+
+numbers = [45,46,50,54,61,62,63]
+
+asc = sorted(numbers)
+desc = sorted(numbers, reverse=True)
+
+print("Ascending:", asc)    # [36,26,16,45,05,64,54]
+print("Descending:", desc)  # [45,46,50,54,61,62,63]
+
+
+Y780G6Y790Y8ON PH NJ
+'RTC7R5';67TG;67.4;'TR'
+
+members = {
+    "revanth": 95,
+    "dhanush": 88,
+    "nikhil": 92,
+    "devendra": 90,
+    "rajesh": 97,
+    "Sanjay": 84,
+    "bhanu": 91,
+    "mithun": 86,
+    "santhosh": 94,
+    "reddy prasad": 89,
+    "abjal": 76,
+    "yaseen": 90,
+}
+
+top_10 = sorted(members.items(), key=lambda item: item[1], reverse=True)[:10]
+
+for rank, (name, score) in enumerate(top_10, start=1):
+    print(f"{rank}. {name} - {score}")
