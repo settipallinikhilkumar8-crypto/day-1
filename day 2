@@ -1,0 +1,213 @@
+def check_scholarship_eligibility(marks_percentage, attendance_percentage, annual_income):
+    if attendance_percentage < 75:
+        return "Not Eligible: Attendance is below 75%."
+    if annual_income > 250000:
+        return "Not Eligible: Annual family income exceeds ₹2,50,000."
+
+    if marks_percentage >= 90:
+        return "Eligible: Full Scholarship"
+    elif marks_percentage >= 75:
+        return "Eligible: Partial Scholarship"
+    else:
+        return "Not Eligible: Marks are below 75%."
+
+
+# Example usage
+name = input("Enter student name: ")
+marks = float(input("Enter marks percentage: "))
+attendance = float(input("Enter attendance percentage: "))
+income = float(input("Enter annual family income (in ₹): "))
+
+result = check_scholarship_eligibility(marks, attendance, income)
+print(f"{name} -> {result}")
+
+
+
+x=10
+x+=5
+x-=3
+print(x)
+x*=2
+print(x)
+x/=2
+print(x)
+x//=2
+print(x)
+x**=2
+print(x)
+x%=5
+print(x)
+#multiple assig ,ments
+
+#mnultiple assingments
+x,y=1,2
+print(x)
+print(y)
+print(x,y)
+
+def check_applicant_eligibility(is_indian_citizen: bool, age: int, has_criminal_record: bool) -> str:
+    if not is_indian_citizen:
+        return "Not Eligible: Applicant must be an Indian citizen."
+    if has_criminal_record:
+        return "Not Eligible: Pending criminal proceedings may restrict issuance."
+
+    if age >= 18:
+        return "Eligible: Standard Adult Passport (10-year validity)."
+    elif 15 <= age < 18:
+        return "Eligible: Minor Passport (5-year validity or 10-year validity option)."
+    elif 0 <= age < 15:
+        return "Eligible: Minor Passport (5-year validity, requires parental consent)."
+    else:
+        return "Invalid age provided."
+
+# Example Usage
+print(check_applicant_eligibility(is_indian_citizen=True, age=24, has_criminal_record=False))
+
+
+def check_passport_eligibility():
+    print("--- Passport Eligibility Checker ---")
+
+    # 1. Collect Applicant Details
+    name = input("Enter Full Name: ").strip()
+    try:
+        age = int(input("Enter Age (in years): "))
+    except ValueError:
+        print("Invalid input. Please enter a valid number for age.")
+        return
+
+    citizenship = input("Are you an Indian citizen? (yes/no): ").strip().lower()
+    address_proof = input("Do you have valid address proof (e.g., Aadhaar, Voter ID, Utility Bill)? (yes/no): ").strip().lower()
+    id_proof = input("Do you have valid identity/DOB proof (e.g., PAN, Birth Certificate, Aadhaar)? (yes/no): ").strip().lower()
+    criminal_record = input("Do you have any pending criminal cases or court restrictions? (yes/no): ").strip().lower()
+
+    # 2. Evaluate Eligibility
+    reasons = []
+
+    if citizenship != "yes":
+        reasons.append("Applicant must be a citizen of India.")
+
+    if age < 0:
+        reasons.append("Age cannot be negative.")
+
+    if address_proof != "yes":
+        reasons.append("Valid proof of present address is mandatory.")
+
+    if id_proof != "yes":
+        reasons.append("Valid proof of identity and date of birth is mandatory.")
+
+    if criminal_record == "yes":
+        reasons.append("Applicants with pending criminal cases or court travel bans require a No Objection Certificate (NOC) from the court.")
+
+    # 3. Output Results
+    print("\n--- Eligibility Result ---")
+    if not reasons:
+        passport_type = "Minor Passport (5-year validity)" if age < 18 else "Adult Passport (10-year validity)"
+        print(f"Status: ELIGIBLE")
+        print(f"Applicant: {name} (Age: {age})")
+        print(f"Category: {passport_type}")
+        if age < 18:
+            print("Note: Parental consent (Annexure D) and parents' passport copies are required for minors.")
+    else:
+        print(f"Status: NOT ELIGIBLE (or requires additional clearance)")
+        print(f"Applicant: {name}")
+        print("Reasons:")
+        for reason in reasons:
+            print(f" - {reason}")
+
+if __name__ == "__main__":
+    check_passport_eligibility()
+
+
+score = float(input("Enter marks or percentage (0-100): "))
+
+if score < 0 or score > 100:
+    print("Invalid score. Enter a value between 0 and 100.")
+else:
+    if score >= 90:
+        grade = "A"
+    elif score >= 80:
+        grade = "B"
+    elif score >= 70:
+        grade = "C"
+    elif score >= 60:
+        grade = "D"
+    else:
+        grade = "F"
+
+    # Common pass cutoff is 35 or 40 in many Indian boards/exams; adjust as needed
+    status = "Pass" if score >= 35 else "Fail"
+
+    print(f"Grade: {grade}")
+    print(f"Status: {status}")
+
+
+
+
+password = input("Enter the password: ")
+
+if password == "1234":
+    print("Password is correct.")
+else:
+    print("Password is wrong.")
+
+
+plan = input("Which plan do you need (lite or premium)? ").strip().lower()
+
+# Check the selected plan using if-elif-else
+if plan == "lite":
+    amount = 48
+    print(f"You selected YouTube Premium Lite.")
+    print(f"Please proceed to pay ₹{amount}.")
+elif plan == "premium":
+    amount = 143
+    print(f"You selected YouTube Premium.")
+    print(f"Please proceed to pay ₹{amount}.")
+else:
+    print("Invalid selection. Please restart and choose either 'lite' or 'premium'.")
+
+h = 1.75
+w = 70
+
+# 1. Square the height
+height_squared = h * h
+
+# 2. Divide weight by squared height
+bmi = w / height_squared
+
+# Print the three outputs
+print(f"h={h}")
+print(f"w={w}")
+print(f"bmi={bmi:.1f}")
+
+
+# Format: (Section, Roll_No, Name)
+cse_d = [("CSE-D", 1, "dhanush"), ("CSE-D", 2, "revanth")]
+
+cse_e = [("CSE-E", 1, "mithun"), ("CSE-E", 2, "deva")]
+
+# Combine both lists
+merged_cse = cse_d + cse_e
+
+for section, roll, name in merged_cse:
+  print(f"{section} | Roll No: {roll} | Name: {name}")
+
+
+# Section CSE-D details
+cse_d = {
+    "26mra05262": { "section": "D", "attendance": 85},
+    "26mra05245": {"section": "D", "attendance": 92},
+}
+
+# Section CSE-E details
+cse_e = {
+    "26mra05246": {"section": "E", "attendance": 88},
+    "26mraa05264": {"section": "E", "attendance": 95},
+}
+
+# Merge both sections
+merged_cse = cse_d | cse_e
+
+# Print all merged student details
+for roll_no, details in merged_cse.items():
+  print(f"Roll No: {roll_no} -> {details}")
+
